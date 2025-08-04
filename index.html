@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UD Affiliate Marketing - Health & eCommerce Deals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #1c1e21;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header and Navigation */
+        .main-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #ddd;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #1877f2;
+        }
+
+        .main-nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #606770;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+
+        .main-nav a:hover, .main-nav a.active {
+            color: #1877f2;
+            border-bottom: 2px solid #1877f2;
+        }
+
+        /* Page Structure */
+        .page {
+            display: none; /* Hide all pages by default */
+        }
+        .page.active {
+            display: block; /* Show only the active page */
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://i.postimg.cc/q7p4GQfq/Whisk-943326f706.jpg') no-repeat center center/cover;
+            color: white;
+            padding: 120px 40px;
+            text-align: center;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin: 0 0 15px 0;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin: 0 auto 25px auto;
+            max-width: 800px;
+            line-height: 1.6;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+        }
+
+        .btn {
+            background-color: #1877f2;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        .btn:hover {
+            background-color: #166fe5;
+            transform: translateY(-2px);
+        }
+        
+        .btn.gemini-btn {
+            background-color: #8e44ad; /* Purple for AI features */
+            font-size: 0.9em;
+            padding: 8px 15px;
+            margin-top: 15px;
+        }
+        .btn.gemini-btn:hover {
+            background-color: #732d91;
+        }
+        .btn:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 40px 0;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #1c1e21;
+        }
+        
+        /* Info Sections with Image */
+        .info-section {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+        .info-section:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .info-text { flex: 1.2; }
+        .info-text h3 { font-size: 1.8em; margin-top: 0; color: #1877f2; }
+        .info-image { flex: 1; }
+        .info-image img { width: 100%; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+
+
+        /* Why Choose Us Section */
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            text-align: center;
+        }
+        .why-us-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+        }
+        .why-us-card .icon {
+            font-size: 2.5em;
+            color: #1877f2;
+            margin-bottom: 15px;
+        }
+        .why-us-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        /* Article Grid */
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .article-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .article-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .article-card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 20px; flex-grow: 1; }
+        .card-content h3 { margin: 0 0 10px 0; font-size: 1.3em; }
+        .card-content h3 a { text-decoration: none; color: #1c1e21; }
+        .card-content p { color: #606770; font-size: 0.95em; line-height: 1.5; }
+        .card-footer { padding: 10px 20px; border-top: 1px solid #f0f2f5; font-size: 0.8em; color: #90949c; }
+
+        /* Full Article Content */
+        .full-article-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            line-height: 1.7;
+        }
+        .full-article-content h2 {
+            font-size: 1.8em;
+            color: #1877f2;
+        }
+        .full-article-content p, .full-article-content li {
+            font-size: 1.1em;
+        }
+
+        /* Gemini-specific styles */
+        .ai-content {
+            background-color: #f9f9f9;
+            border-left: 4px solid #8e44ad;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+            color: #333;
+            min-height: 70px;
+        }
+        .ai-content ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #8e44ad;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            margin: 15px auto 0 auto;
+            display: none; /* Hidden by default */
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Services Section */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        .service-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .service-box .icon {
+            font-size: 2.5em;
+            color: #1877f2;
+            margin-bottom: 15px;
+        }
+        .service-box h3 {
+            font-size: 1.5em;
+            color: #1c1e21;
+        }
+
+        /* Our Process Section */
+        .process-section {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .process-step {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+        }
+        .process-step .icon {
+            font-size: 2em;
+            color: #1877f2;
+            background-color: #e7f3ff;
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+        }
+        .process-step h4 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        /* AI Tools Section */
+        .ai-tool-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-top: 40px;
+        }
+        .ai-tool-section input, .ai-tool-section textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+        #marketing-copy-results {
+            white-space: pre-wrap; /* To respect newlines from the API */
+        }
+
+        /* Location Map Section */
+        .map-container {
+            position: relative;
+            overflow: hidden;
+            padding-top: 50%; /* Adjust for a less tall map */
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Testimonials */
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+        .testimonial-card { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .testimonial-card p { font-style: italic; color: #606770; }
+        .testimonial-card .author { font-weight: bold; text-align: right; color: #1877f2; }
+        
+        /* Partners Section */
+        .partners-grid {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            background: #fff;
+            padding: 40px 20px;
+            border-radius: 8px;
+        }
+        .partner-logo-img {
+            max-height: 45px;
+            max-width: 160px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: filter 0.3s, opacity 0.3s;
+        }
+        .partner-logo-img:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        /* Legal Pages */
+        .legal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            line-height: 1.7;
+        }
+        .legal-content h2 {
+            font-size: 1.8em;
+            color: #1877f2;
+        }
+
+        /* CTA Section */
+        .cta-section { background-color: #1877f2; color: white; padding: 50px 30px; text-align: center; border-radius: 8px; margin-top: 50px; }
+        .cta-section h2 { font-size: 2.5em; margin: 0 0 20px 0; }
+        .cta-section .btn { background-color: white; color: #1877f2; font-size: 1.1em; }
+        
+        /* Contact Page */
+        #contact-page .contact-header { text-align: center; margin-bottom: 40px; }
+        #contact-page .contact-header h1 { font-size: 2.5em; }
+        #contact-page .contact-form-container { background: #fff; padding: 40px; border-radius: 8px; }
+        .contact-form { display: grid; gap: 20px; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 15px; border-radius: 5px; border: 1px solid #ddd; font-size: 1em; box-sizing: border-box; }
+        .contact-form textarea { resize: vertical; min-height: 150px; }
+        
+        /* Footer */
+        .main-footer { background-color: #1c1e21; color: #f0f2f5; padding: 40px 20px; margin-top: 40px; text-align: center; }
+        .footer-links a { color: #f0f2f5; margin: 0 10px; text-decoration: none; cursor: pointer; }
+        .footer-links a:hover { text-decoration: underline; }
+        .footer-social { margin: 20px 0; }
+        .footer-social a { color: white; margin: 0 15px; font-size: 1.5em; }
+        .footer-contact { margin-top: 20px; color: #ccc; line-height: 1.6; }
+        .footer-disclaimer { font-size: 0.8em; color: #999; margin-top: 20px; max-width: 800px; margin-left: auto; margin-right: auto; }
+        
+        /* Animation Styles */
+        .animated-section { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .animated-section.is-visible { opacity: 1; transform: translateY(0); }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-nav { display: none; }
+            .hero h1 { font-size: 2.5em; }
+            .info-section, .info-section:nth-child(even) { flex-direction: column; }
+            .service-grid { grid-template-columns: 1fr; }
+            .process-section { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="logo">UD Affiliate Marketing</div>
+        <nav class="main-nav">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#articles" class="nav-link">Articles</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#about" class="nav-link">About Us</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Page Content -->
+    <div id="home-page" class="page active">
+        <div class="container">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Science-Backed Solutions for a Better You</h1>
+                    <p>We connect you with world-class health supplements and exclusive eCommerce deals, empowering you to live your most vibrant life.</p>
+                    <a href="#offers" class="btn">View Featured Offers</a>
+                </div>
+            </section>
+            
+            <!-- New Info Sections -->
+            <div id="about-info">
+                <section class="info-section animated-section">
+                    <div class="info-text">
+                        <h3>Traffic Generation Strategies</h3>
+                        <p>We employ a data-driven approach to drive high-quality, targeted traffic to your offers. By leveraging SEO, social media marketing, and paid advertising, we ensure that your brand connects with an engaged audience ready to convert.</p>
+                    </div>
+                    <div class="info-image">
+                        <img src="https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Chart showing traffic growth">
+                    </div>
+                </section>
+        
+                <section class="info-section animated-section">
+                    <div class="info-text">
+                        <h3>Maximize Your Traffic Potential</h3>
+                        <p>Our team analyzes market trends and consumer behavior to optimize your campaigns for maximum impact. We don't just send traffic; we build a sustainable pipeline of leads and sales that boosts your bottom line.</p>
+                    </div>
+                    <div class="info-image">
+                        <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Team analyzing charts for growth potential">
+                    </div>
+                </section>
+        
+                <section class="info-section animated-section">
+                    <div class="info-text">
+                        <h3>Affiliate Marketing Expert as Publisher</h3>
+                        <p>With years of experience as a publisher, we understand the affiliate landscape inside and out. We partner with reputable brands and utilize comprehensive tracking systems to monitor performance and deliver transparent, reliable results.</p>
+                    </div>
+                    <div class="info-image">
+                        <img src="https://images.pexels.com/photos/3760067/pexels-photo-3760067.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Professional business handshake">
+                    </div>
+                </section>
+            </div>
+
+            <h2 class="section-title animated-section">Why Choose Us?</h2>
+            <section class="why-us-grid animated-section">
+                <div class="why-us-card">
+                    <div class="icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Data-Driven Results</h3>
+                    <p>We focus on metrics that matter, ensuring every campaign is optimized for maximum ROI and sustainable growth.</p>
+                </div>
+                <div class="why-us-card">
+                    <div class="icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Transparent Partnerships</h3>
+                    <p>We believe in clear communication and honest reporting. You'll always know how your campaigns are performing.</p>
+                </div>
+                <div class="why-us-card">
+                    <div class="icon"><i class="fas fa-headset"></i></div>
+                    <h3>Dedicated Support</h3>
+                    <p>Our team is your team. We provide dedicated support to help you navigate the affiliate landscape and achieve your goals.</p>
+                </div>
+            </section>
+
+            <h2 class="section-title animated-section" id="offers">Featured Health & eCommerce Offers</h2>
+            <main class="article-grid">
+                <article class="article-card animated-section">
+                    <img src="https://i.postimg.cc/PqYp5dG1/pexels-photo-4046587.jpg" alt="Woman smiling, wellness vibe">
+                    <div class="card-content">
+                        <h3><a href="#your-affiliate-link">For Her: Reignite Your Spark</a></h3>
+                        <p>Discover our top-rated supplements designed to support female hormonal balance, boost libido, and enhance overall vitality.</p>
+                        <button class="btn gemini-btn" data-prompt="Generate a bulleted list of 2 pros and 2 cons for a women's health supplement that supports hormonal balance and vitality.">✨ Generate Pros & Cons</button>
+                        <div class="spinner"></div>
+                        <div class="ai-content" style="display:none;"></div>
+                    </div>
+                    <div class="card-footer"><span>By Dr. Elena Vance</span> | <span>August 4, 2025</span></div>
+                </article>
+                <article class="article-card animated-section">
+                    <img src="https://i.postimg.cc/tJ0Xy0Y7/pexels-photo-1552242.jpg" alt="Man working out">
+                    <div class="card-content">
+                        <h3><a href="#your-affiliate-link">For Him: Unleash Your Primal Drive</a></h3>
+                        <p>Explore powerful, scientifically-backed testosterone boosters engineered for maximum strength, stamina, and performance.</p>
+                        <button class="btn gemini-btn" data-prompt="Generate a bulleted list of 2 pros and 2 cons for a men's testosterone booster supplement.">✨ Generate Pros & Cons</button>
+                        <div class="spinner"></div>
+                        <div class="ai-content" style="display:none;"></div>
+                    </div>
+                    <div class="card-footer"><span>By Mark Titan, CPT</span> | <span>August 3, 2025</span></div>
+                </article>
+                <article class="article-card animated-section">
+                    <img src="https://i.postimg.cc/L8y2hBwN/pexels-photo-7974.jpg" alt="Laptop with shopping items">
+                    <div class="card-content">
+                        <h3><a href="#your-affiliate-link">VIP Deals: Wellness & Lifestyle Savings</a></h3>
+                        <p>Get exclusive access to our best eCommerce deals on fitness equipment, organic foods, and wellness technology.</p>
+                        <button class="btn gemini-btn" data-prompt="Generate a bulleted list of 2 pros and 2 cons of signing up for a VIP deals newsletter for wellness products.">✨ Generate Pros & Cons</button>
+                        <div class="spinner"></div>
+                        <div class="ai-content" style="display:none;"></div>
+                    </div>
+                    <div class="card-footer"><span>By The Deals Team</span> | <span>August 1, 2025</span></div>
+                </article>
+            </main>
+
+            <h2 class="section-title animated-section">Our Location</h2>
+            <section class="location-section animated-section">
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113032.58151021989!2d-82.79398459628038!3d27.7913164245222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88c2e195a0153583%3A0x2ab424268a862141!2sSt.%20Petersburg%2C%20FL%2C%2C%20USA!5e0!3m2!1sen!2s!4v1722803760000!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="articles-page" class="page">
+        <div class="container">
+            <h1 class="section-title animated-section">Our Latest Articles & Insights</h1>
+            <main class="article-grid">
+                <article class="article-card animated-section">
+                    <img src="https://images.pexels.com/photos/40568/medical-appointment-doctor-healthcare-40568.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Health supplements and a stethoscope">
+                    <div class="card-content">
+                        <h3><a href="#">5 Science-Backed Supplements to Boost Your Energy</a></h3>
+                        <p>Feeling drained? We dive into the science behind five essential supplements that can help you reclaim your vitality and focus throughout the day. Click to read more...</p>
+                    </div>
+                    <div class="card-footer"><span>Health & Wellness</span> | <span>August 5, 2025</span></div>
+                </article>
+                <article class="article-card animated-section">
+                    <img src="https://images.pexels.com/photos/5632398/pexels-photo-5632398.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Online shopping cart on a laptop">
+                    <div class="card-content">
+                        <h3><a href="#">The Top eCommerce Trends to Watch This Year</a></h3>
+                        <p>From AI-powered personalization to sustainable shopping, discover the key eCommerce trends that are shaping the future of online retail.</p>
+                    </div>
+                    <div class="card-footer"><span>eCommerce</span> | <span>August 4, 2025</span></div>
+                </article>
+                <article class="article-card animated-section">
+                    <img src="https://images.pexels.com/photos/4348401/pexels-photo-4348401.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Person working on a laptop with charts">
+                    <div class="card-content">
+                        <h3><a href="#">How to Choose the Right Affiliate Program for You</a></h3>
+                        <p>Not all affiliate programs are created equal. Learn the key factors to consider when choosing a program that aligns with your niche and audience.</p>
+                    </div>
+                    <div class="card-footer"><span>Affiliate Marketing</span> | <span>August 3, 2025</span></div>
+                </article>
+                <article class="article-card animated-section">
+                    <img src="https://images.pexels.com/photos/6476808/pexels-photo-6476808.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Social media icons on a phone">
+                    <div class="card-content">
+                        <h3><a href="#">Beyond SEO: 5 Creative Ways to Generate Traffic</a></h3>
+                        <p>Stuck in an SEO rut? Explore five innovative strategies for driving high-quality traffic to your website, from social media to content partnerships.</p>
+                    </div>
+                    <div class="card-footer"><span>Traffic Generation</span> | <span>August 2, 2025</span></div>
+                </article>
+                <article class="article-card animated-section">
+                    <img src="https://images.pexels.com/photos/4386433/pexels-photo-4386433.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Coins and a small plant, representing growth">
+                    <div class="card-content">
+                        <h3><a href="#">Turn Clicks into Cash: A Guide to Monetizing Your Traffic</a></h3>
+                        <p>Learn how to effectively monetize your website traffic. We break down the differences between CPA, CPC, and other models to help you maximize your earnings.</p>
+                    </div>
+                    <div class="card-footer"><span>Monetization</span> | <span>August 1, 2025</span></div>
+                </article>
+            </main>
+            <div class="full-article-content animated-section" style="margin-top: 40px;">
+                <h2>5 Science-Backed Supplements to Boost Your Energy</h2>
+                <p>Fatigue can be a major barrier to living your best life. While a healthy diet and adequate sleep are crucial, certain supplements can provide a significant boost. Here are five science-backed options to consider:</p>
+                <ul>
+                    <li><strong>Iron:</strong> Essential for producing hemoglobin, which carries oxygen in your blood. Iron deficiency is a common cause of fatigue, especially in women.</li>
+                    <li><strong>Vitamin B12:</strong> Plays a vital role in energy production at the cellular level. A deficiency can lead to megaloblastic anemia, causing weakness and fatigue.</li>
+                    <li><strong>Creatine:</strong> Not just for bodybuilders! Creatine is a source of quick energy in the body and has been shown to reduce mental fatigue.</li>
+                    <li><strong>Ashwagandha:</strong> An adaptogenic herb that helps your body manage stress. By reducing the energy-draining effects of cortisol, it can improve overall vitality.</li>
+                    <li><strong>Coenzyme Q10 (CoQ10):</strong> An antioxidant that is crucial for the process of making cellular energy. Levels can decline with age, making supplementation beneficial.</li>
+                </ul>
+                <p><em>As always, consult with a healthcare professional before starting any new supplement regimen.</em></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="services-page" class="page">
+        <div class="container">
+            <h1 class="section-title animated-section">Our Publisher Services</h1>
+            <p style="text-align: center; max-width: 800px; margin: -20px auto 40px auto;">We provide a comprehensive suite of services designed to maximize your reach and revenue. We handle the strategy so you can focus on your audience.</p>
+            <section class="service-grid animated-section">
+                <div class="service-box">
+                    <div class="icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Performance Marketing</h3>
+                    <p>We specialize in CPA, CPL, and CPS campaigns that are optimized for high conversion rates and maximum profitability.</p>
+                </div>
+                <div class="service-box">
+                    <div class="icon"><i class="fas fa-search"></i></div>
+                    <h3>Search Engine Optimization (SEO)</h3>
+                    <p>Our content is built on a foundation of deep keyword research and on-page optimization to attract high-quality organic traffic.</p>
+                </div>
+                <div class="service-box">
+                    <div class="icon"><i class="fas fa-share-alt"></i></div>
+                    <h3>Social Media Marketing</h3>
+                    <p>We create and manage engaging social media campaigns that build brand awareness and drive targeted traffic to your offers.</p>
+                </div>
+                <div class="service-box">
+                    <div class="icon"><i class="fas fa-bullhorn"></i></div>
+                    <h3>Paid Advertising (PPC)</h3>
+                    <p>We leverage paid search and social advertising to accelerate your growth and capture high-intent leads quickly and efficiently.</p>
+                </div>
+                <div class="service-box">
+                    <div class="icon"><i class="fas fa-pen-nib"></i></div>
+                    <h3>Content Creation</h3>
+                    <p>From compelling blog posts to high-converting landing pages, our team creates content that resonates with your audience.</p>
+                </div>
+                <div class="service-box">
+                    <div class="icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Data Analytics & Reporting</h3>
+                    <p>We provide transparent, in-depth reporting so you can track your campaign performance and see your ROI in real-time.</p>
+                </div>
+            </section>
+
+            <h2 class="section-title animated-section">Our Process</h2>
+            <section class="process-section animated-section">
+                <div class="process-step">
+                    <div class="icon">1</div>
+                    <h4>Discovery</h4>
+                    <p>We start by understanding your brand, goals, and target audience.</p>
+                </div>
+                <div class="process-step">
+                    <div class="icon">2</div>
+                    <h4>Strategy</h4>
+                    <p>We develop a custom marketing plan tailored to your specific objectives.</p>
+                </div>
+                <div class="process-step">
+                    <div class="icon">3</div>
+                    <h4>Execution</h4>
+                    <p>We launch and manage your campaigns across multiple channels.</p>
+                </div>
+                <div class="process-step">
+                    <div class="icon">4</div>
+                    <h4>Optimization</h4>
+                    <p>We continuously analyze data to refine and improve campaign performance.</p>
+                </div>
+            </section>
+            
+            <section class="ai-tool-section animated-section">
+                <h2 class="section-title" style="margin-top: 0;">✨ AI Marketing Copy Generator</h2>
+                <p>Need inspiration? Describe your product and audience, and let Gemini craft a sample social media post for you.</p>
+                <input type="text" id="product-name" placeholder="Enter Product Name (e.g., 'Organic Energy Drink')">
+                <input type="text" id="target-audience" placeholder="Enter Target Audience (e.g., 'Busy professionals aged 25-40')">
+                <button id="generate-copy-btn" class="btn gemini-btn">Generate Marketing Post</button>
+                <div class="spinner" id="copy-spinner"></div>
+                <div class="ai-content" id="marketing-copy-results" style="display:none;"></div>
+            </section>
+        </div>
+    </div>
+
+    <div id="about-page" class="page">
+        <div class="container">
+            <h1 class="section-title animated-section">The Experts Behind Your Growth</h1>
+            <section class="info-section animated-section">
+                <div class="info-text">
+                    <h3>Our Mission</h3>
+                    <p>Our mission is to bridge the gap between high-quality brands and the consumers who need them. We believe in ethical, transparent, and data-driven marketing that creates value for everyone involved. We are dedicated to helping our partners grow and our audience thrive.</p>
+                    <p><em>(Here you can add a personal bio about the founder or the story of the company.)</em></p>
+                </div>
+                <div class="info-image">
+                    <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Team collaborating">
+                </div>
+            </section>
+
+            <h2 class="section-title animated-section">What Our Clients Say</h2>
+            <section class="testimonial-grid animated-section">
+                <div class="testimonial-card">
+                    <p>"UD Affiliate Marketing transformed our lead quality overnight. Their targeted approach brought us customers, not just clicks."</p>
+                    <div class="author">- John D., Health Supplements CEO</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"The ROI on our campaigns has been outstanding. Their team is professional, data-driven, and a pleasure to work with."</p>
+                    <div class="author">- Sarah L., eCommerce Manager</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"As a publisher, they are simply the best. Transparent, effective, and consistently delivering on their promises."</p>
+                    <div class="author">- Mike R., Brand Partner</div>
+                </div>
+            </section>
+
+            <h2 class="section-title animated-section">Our Trusted Partners</h2>
+            <section class="partners-grid animated-section">
+                <img src="https://i.postimg.cc/pX0PKcQG/cpagrip-logo.png" alt="CPA Grip Logo" class="partner-logo-img">
+                <img src="https://i.postimg.cc/P5tM09b1/mobidea-logo.png" alt="Mobidea Logo" class="partner-logo-img">
+                <img src="https://i.postimg.cc/tJdY0m0T/adcombo-logo.png" alt="Adcombo Logo" class="partner-logo-img">
+            </section>
+        </div>
+    </div>
+
+    <div id="contact-page" class="page">
+        <div class="container">
+            <div class="contact-header animated-section">
+                <h1>BOOST YOUR TRAFFIC AND GET MORE LEADS TODAY</h1>
+                <p>Let's connect and discuss how we can elevate your brand to the next level.</p>
+            </div>
+            <div class="contact-form-container animated-section">
+                <form class="contact-form" action="#" method="POST">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <textarea name="message" placeholder="Tell us about your goals..." required></textarea>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div id="privacy-page" class="page">
+        <div class="container">
+            <div class="legal-content animated-section">
+                <h1 class="section-title">Privacy Policy</h1>
+                <p>Your privacy is important to us. It is UD Affiliate Marketing's policy to respect your privacy regarding any information we may collect from you across our website...</p>
+                <h2>1. Information We Collect</h2>
+                <p>Log data, cookies, and personal information you provide to us directly (e.g., through a contact form).</p>
+                <h2>2. How We Use Information</h2>
+                <p>We use information to maintain and improve our services, to communicate with you, and to provide a better user experience.</p>
+                <h2>3. Sharing Information</h2>
+                <p>We do not sell, trade, or otherwise transfer to outside parties your Personally Identifiable Information unless we provide users with advance notice...</p>
+                <p><em>(This is a placeholder. You should consult with a legal professional to create a comprehensive privacy policy.)</em></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="terms-page" class="page">
+        <div class="container">
+            <div class="legal-content animated-section">
+                <h1 class="section-title">Terms of Service</h1>
+                <p>By accessing the website at [Your Website URL], you are agreeing to be bound by these terms of service, all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws...</p>
+                <h2>1. Use License</h2>
+                <p>Permission is granted to temporarily download one copy of the materials on UD Affiliate Marketing's website for personal, non-commercial transitory viewing only...</p>
+                <h2>2. Disclaimer</h2>
+                <p>The materials on UD Affiliate Marketing's website are provided on an 'as is' basis. UD Affiliate Marketing makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties...</p>
+                <p><em>(This is a placeholder. You should consult with a legal professional to create comprehensive terms of service.)</em></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="footer-links">
+            <a href="#about" class="nav-link">About Us</a>
+            <a href="#contact" class="nav-link">Contact</a>
+            <a href="#privacy" class="nav-link">Privacy Policy</a>
+            <a href="#terms" class="nav-link">Terms of Service</a>
+        </div>
+        <div class="footer-social">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="https://t.me/Udaffiliate" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+            <a href="https://wa.me/14783213572" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div class="footer-contact">
+            <p>St. Petersburg, Florida</p>
+            <p>Email: <a href="mailto:contact@uniteddiscountmarketing.com" style="color: white; text-decoration: none;">contact@uniteddiscountmarketing.com</a> | Phone: +1 832-800-3591</p>
+        </div>
+        <div class="footer-disclaimer">
+            <p><strong>Affiliate Disclaimer:</strong> This website contains affiliate links, which means we may receive a commission if you click a link and purchase something that we have recommended. Clicking these links won't cost you any extra money, but they will help us keep this site up and running!</p>
+            <p><strong>Copyright &copy; 2025 UD Affiliate Marketing. All Rights Reserved.</strong> The content, including text, images, and other material contained on this website are for informational purposes only and may not be reproduced, distributed, or transmitted in any form without the prior written permission of the owner.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Page Navigation, Animations, and Gemini API -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+
+            function showPage(pageId) {
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                const targetPage = document.getElementById(pageId + '-page');
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if(link.getAttribute('href') === '#' + pageId) {
+                        link.classList.add('active');
+                    }
+                });
+                window.scrollTo(0, 0);
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('href').substring(1);
+                    showPage(pageId);
+                });
+            });
+
+            showPage('home');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.animated-section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // --- Gemini API Integration ---
+            const apiKey = ""; // Leave this as-is, it will be handled by the environment
+
+            async function callGemini(prompt, elementToUpdate, spinner, isHtml = false) {
+                spinner.style.display = 'block';
+                elementToUpdate.style.display = 'none';
+
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${apiKey}`;
+                
+                const payload = {
+                    contents: [{
+                        parts: [{ text: prompt }]
+                    }]
+                };
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API call failed with status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const text = result.candidates[0].content.parts[0].text;
+                    
+                    if (isHtml) {
+                        // For pros and cons, format as a list
+                         elementToUpdate.innerHTML = text.replace(/\* /g, '<li>').replace(/Pros:/g, '<strong>Pros:</strong>').replace(/Cons:/g, '<strong>Cons:</strong>');
+                    } else {
+                        elementToUpdate.innerText = text;
+                    }
+
+                } catch (error) {
+                    console.error("Gemini API Error:", error);
+                    elementToUpdate.innerText = "Sorry, we couldn't generate a response right now. Please try again later.";
+                } finally {
+                    spinner.style.display = 'none';
+                    elementToUpdate.style.display = 'block';
+                }
+            }
+
+            // Event listeners for offer descriptions (Pros & Cons)
+            document.querySelectorAll('.gemini-btn[data-prompt]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const prompt = this.dataset.prompt;
+                    const cardContent = this.parentElement;
+                    const spinner = cardContent.querySelector('.spinner');
+                    const aiContentDiv = cardContent.querySelector('.ai-content');
+                    
+                    this.disabled = true; // Disable button after click
+                    callGemini(prompt, aiContentDiv, spinner, true); // Pass true for HTML content
+                });
+            });
+
+            // Event listener for marketing copy generator
+            const generateCopyBtn = document.getElementById('generate-copy-btn');
+            if (generateCopyBtn) {
+                generateCopyBtn.addEventListener('click', function() {
+                    const productName = document.getElementById('product-name').value;
+                    const targetAudience = document.getElementById('target-audience').value;
+                    if (!productName || !targetAudience) {
+                        alert("Please enter both a product name and a target audience.");
+                        return;
+                    }
+                    const prompt = `Generate a short, catchy social media post for an affiliate marketing campaign. The product is '${productName}' and the target audience is '${targetAudience}'. Include relevant emojis and a call to action.`;
+                    const resultsDiv = document.getElementById('marketing-copy-results');
+                    const spinner = document.getElementById('copy-spinner');
+                    
+                    this.disabled = true;
+                    callGemini(prompt, resultsDiv, spinner).finally(() => {
+                        this.disabled = false; // Re-enable after call
+                    });
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
